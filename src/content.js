@@ -3,6 +3,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import portraitPhoto from './me.webp';
+import heroBgPhoto from './hero-bg.jpg';
 
 export const content = {
   name: 'Jaseem',
@@ -18,18 +19,15 @@ export const content = {
   heroTitle: ['Clean code,', 'for products people love.'],
   heroText:
     "I'm Jaseem, a software engineer in Kerala, India. I design, build and ship fast, reliable web apps with React, Next.js, Node and MongoDB.",
-  // Your photo for the centre of the landing: src/me.webp (a black-and-white cut-out with a
-  // transparent background). Swap the file, or set a URL, or '' for the grey placeholder.
+  // Your photo for the landing hero backdrop and the cut-out for the contact shader
+  heroPortrait: heroBgPhoto,
+  heroStatus: 'Available for projects • Kerala, India',
   portrait: portraitPhoto,
-  // Small glass cards that circle around the portrait
+  // Minimal floating glass tags for the hero
   orbit: [
-    { title: 'React', text: 'Interfaces that feel instant' },
-    { title: 'Next.js', text: 'Fast, SEO-ready pages' },
-    { title: 'Node', text: 'APIs that scale' },
-    { title: 'MongoDB', text: 'Data, well modelled' },
+    { title: 'React & Next.js', text: 'Fast, tactile interfaces' },
+    { title: 'Node & MongoDB', text: 'Scalable APIs & data' },
     { title: 'Healix', text: 'Healthcare SaaS', art: ['#3d4bff', '#c4d0ff'] },
-    { title: 'Genpix', text: 'AI image generation', art: ['#8a5bff', '#ecdfff'] },
-    { title: 'Deploy', text: 'From commit to live' },
   ],
   // Floating notes on the left and right of the landing
   heroNotes: [

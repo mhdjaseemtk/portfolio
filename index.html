@@ -47,26 +47,40 @@
     <main id="top">
       <!-- LANDING -->
       <section class="hero" id="hero">
-        <svg class="hero__lines" id="heroLines" aria-hidden="true"></svg>
-        <div class="hero__head wrap">
-          <h1 class="hero__title" id="heroTitle"></h1>
-          <p class="hero__text" id="heroText" data-bind="heroText"></p>
-          <div class="hero__ctas">
-            <a href="#work" class="pill pill--dark pill--lg" data-link data-magnetic><span data-roll>See my work</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a href="#together" class="pill pill--white pill--lg" data-link data-magnetic><i class="hero__play"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></i><span data-roll>Let's talk</span></a>
+        <div class="hero__backdrop" id="heroBackdrop" aria-hidden="true">
+          <img class="hero__img" id="heroBgImg" alt="" />
+          <div class="hero__scrim"></div>
+          <div class="hero__glow" id="heroGlow"></div>
+        </div>
+
+        <div class="hero__shell wrap">
+          <div class="hero__head">
+            <div class="hero__status caps" id="heroStatus">
+              <i class="hero__pulse" aria-hidden="true"></i>
+              <span data-bind="heroStatus"></span>
+            </div>
+            <h1 class="hero__title" id="heroTitle"></h1>
+            <p class="hero__text" id="heroText" data-bind="heroText"></p>
+            <div class="hero__ctas">
+              <a href="#work" class="pill pill--white pill--lg hero__cta-main" data-link data-magnetic>
+                <span data-roll>See my work</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a href="#together" class="pill pill--glass pill--lg" data-link data-magnetic>
+                <i class="hero__play"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></i>
+                <span data-roll>Let's talk</span>
+              </a>
+            </div>
           </div>
+
+          <div class="hero__chips" id="heroChips" aria-hidden="true"></div>
         </div>
 
-        <div class="hero__stage" id="heroStage">
-          <div class="orbit" id="orbit"></div>
-          <div class="portrait" id="portrait"></div>
+        <div class="hero__foot wrap" id="heroFoot">
+          <div class="hero__proof" id="heroProof"></div>
+          <div class="hero__stack caps" id="heroStack"></div>
+          <a href="#introTitle" class="hero__corner" id="heroCorner" data-link></a>
         </div>
-
-        <aside class="note note--l" id="noteL"></aside>
-        <aside class="note note--r" id="noteR"></aside>
-        <div class="badge" id="badge" aria-hidden="true"></div>
-        <div class="hero__proof" id="heroProof"></div>
-        <div class="hero__corner" id="heroCorner"></div>
       </section>
 
       <!-- INTRO -->

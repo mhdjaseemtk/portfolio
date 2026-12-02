@@ -74,99 +74,45 @@ $$('[data-roll]').forEach((el) => {
 });
 
 /* ───────────── 1b. Landing ───────────── */
-const STAR = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>';
 $('#heroTitle').innerHTML = `<span class="line"><span>${esc(content.heroTitle[0])}</span></span><span class="line"><span><em>${esc(content.heroTitle[1])}</em></span></span>`;
-const [nL, nR] = content.heroNotes;
-$('#noteL').innerHTML = `<div class="note__wave" aria-hidden="true">${[9, 16, 22, 12, 18, 8, 14].map((h, i) => `<i style="height:${h}px;animation-delay:${-i * 0.17}s"></i>`).join('')}</div><b>${esc(nL.title)}</b><span>${esc(nL.text)}</span>`;
-$('#noteR').innerHTML = `<div class="note__chips" aria-hidden="true">${content.projects.slice(0, 3).map((p) => `<i style="background:${p.colors[0]}">${esc(p.title[0])}</i>`).join('')}<i>+</i></div><b>${esc(nR.title)}</b><span>${esc(nR.text)}</span>`;
-$('#badge').innerHTML = `<svg viewBox="0 0 100 100"><defs><path id="badgeCircle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#badgeCircle">${esc(content.heroBadge.repeat(2).slice(0, 62))}</textPath></text></svg>${STAR}`;
+$('#heroBgImg').src = content.heroPortrait || content.portrait;
 const proj = content.stats.find((s) => /project/i.test(s.label));
 $('#heroProof').innerHTML = `<div class="note__chips" aria-hidden="true">${content.projects.map((p) => `<i style="background:${p.colors[0]}">${esc(p.title[0])}</i>`).join('')}<i>+</i></div><p><b>${esc(proj ? proj.value : '')} projects</b> designed, built and shipped.</p>`;
-$('#heroCorner').innerHTML = `${STAR}<p>${content.heroCorner.map(esc).join('<br>')}</p>`;
-$('#portrait').classList.toggle('has-photo', !!content.portrait);
-$('#portrait').innerHTML = content.portrait
-  ? `<img src="${esc(content.portrait)}" alt="Portrait of ${esc(content.fullName)}" />`
-  : `<svg viewBox="0 0 500 600" role="img" aria-label="Portrait placeholder">
-      <defs>
-        <linearGradient id="pg" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#cfcdc7"/><stop offset="1" stop-color="#6f6c68"/></linearGradient>
-        <radialGradient id="ph" cx="0.38" cy="0.3" r="0.6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-      </defs>
-      <path fill="url(#pg)" d="M250 92C300 92 332 132 332 192C332 242 314 280 291 300L293 344C362 358 442 390 472 440C492 476 500 530 500 600H0C0 530 8 476 28 440C58 390 138 358 207 344L209 300C186 280 168 242 168 192C168 132 200 92 250 92Z"/>
-      <ellipse cx="232" cy="180" rx="70" ry="92" fill="url(#ph)"/><ellipse cx="250" cy="520" rx="210" ry="90" fill="url(#ph)" opacity=".5"/>
-    </svg>`;
-$('#orbit').innerHTML = content.orbit.map((o) => `
-  <div class="gcard" style="${o.art ? `--c1:${o.art[0]};--c2:${o.art[1]}` : ''}">
-    ${o.art ? '<div class="gcard__art"></div>' : ''}
-    <div class="gcard__top">${o.art ? '' : `<i class="gcard__icon" aria-hidden="true">${esc(o.title[0])}</i>`}<b>${esc(o.title)}</b></div>
+$('#heroStack').textContent = content.stack.slice(0, 4).join(' • ');
+$('#heroCorner').innerHTML = `<span>${esc(content.heroCorner.join(' '))}</span><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+$('#heroChips').innerHTML = content.orbit.map((o) => `
+  <div class="hchip" style="${o.art ? `--c1:${o.art[0]};--c2:${o.art[1]}` : ''}">
+    <div class="hchip__top"><i class="hchip__icon" aria-hidden="true">${esc(o.title[0])}</i><b>${esc(o.title)}</b></div>
     <span>${esc(o.text)}</span>
   </div>`).join('');
 
-// cards circle the portrait on a tilted ring; the ones behind slip under the photo
-const orbit = { angle: 0, speed: 0.16, boost: 0, spin: 0, rf: 1, alpha: 1, on: true };
-const gcards = $$('.gcard');
-function layoutOrbit() {
-  const stage = $('#heroStage');
-  const W = stage.clientWidth, H = stage.clientHeight;
-  const R = Math.min(W * 0.4, 420) * orbit.rf, cy = H * (W < 600 ? 0.5 : 0.46);
-  const n = gcards.length;
-  gcards.forEach((c, i) => {
-    let th = orbit.angle + (i / n) * Math.PI * 2;
-    th = Math.atan2(Math.sin(th), Math.cos(th));
-    const x = Math.sin(th) * R, zf = Math.cos(th), z = zf * R * 0.9;
-    const y = cy - H / 2 - zf * R * 0.13 + x * -0.1;
-    const face = Math.abs(th) < Math.PI / 2 ? th : th - Math.sign(th) * Math.PI;
-    c.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${(face * 0.85).toFixed(3)}rad) rotateZ(-6deg)`;
-    c.style.zIndex = zf > 0 ? 3 : 1;
-    c.style.opacity = ((0.45 + 0.55 * (zf + 1) / 2) * orbit.alpha).toFixed(3);
-  });
-}
-gsap.ticker.add((t, dms) => {
-  if (!orbit.on) return;
-  const dt = Math.min(dms / 1000, 0.05);
-  orbit.boost += (0 - orbit.boost) * 0.04;
-  orbit.angle -= (orbit.speed + orbit.boost + orbit.spin) * dt * (reduced ? 0 : 1);
-  layoutOrbit();
-});
-ScrollTrigger.create({ trigger: '#hero', start: 'top bottom', end: 'bottom top', onToggle: (s) => { orbit.on = s.isActive; } });
+$('#nav').classList.add('on-dark');
 
-// thin curved lines from the notes to the ring, plus the ring itself
-function drawHeroLines() {
-  const svg = $('#heroLines'), hero = $('#hero').getBoundingClientRect(), st = $('#heroStage').getBoundingClientRect();
-  if (window.innerWidth <= 980) { svg.innerHTML = ''; return; }
-  const L = $('#noteL').getBoundingClientRect(), Rr = $('#noteR').getBoundingClientRect();
-  const R = Math.min(st.width * 0.4, 420), cx = st.left + st.width / 2 - hero.left, cy = st.top - hero.top + st.height * 0.46;
-  const lx = L.left + L.width / 2 - hero.left, ly = L.bottom - hero.top, rx = Rr.left - hero.left, ry = Rr.top + Rr.height * 0.5 - hero.top;
-  const ax = cx - R, ay = cy + 10, bx = cx + R, by = cy - 22;
-  svg.setAttribute('viewBox', `0 0 ${hero.width} ${hero.height}`);
-  svg.innerHTML = `
-    <ellipse cx="${cx}" cy="${cy}" rx="${R * 1.02}" ry="${R * 0.17}" transform="rotate(-6 ${cx} ${cy})" stroke-dasharray="3 6"/>
-    <path d="M${lx},${ly} C${lx},${ly + 120} ${ax - 160},${ay + 30} ${ax},${ay}"/>
-    <path d="M${rx},${ry} C${rx - 120},${ry} ${bx + 120},${by - 60} ${bx},${by}"/>
-    <circle cx="${ax}" cy="${ay}" r="3.5"/><circle cx="${bx}" cy="${by}" r="3.5"/>`;
-  $$('path', svg).forEach((p) => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = heroLinesShown ? 0 : l; });
-}
-let heroLinesShown = false;
-window.addEventListener('resize', drawHeroLines);
-drawHeroLines();
-
-// pointer: the stage leans a little toward the cursor
+// pointer: subtle studio parallax + cobalt spotlight following the cursor
 if (finePointer && !reduced) {
-  const rx = gsap.quickTo('#heroStage', 'rotationY', { duration: 1.2, ease: 'power3.out' });
-  const ry = gsap.quickTo('#heroStage', 'rotationX', { duration: 1.2, ease: 'power3.out' });
-  gsap.set('#heroStage', { transformPerspective: 1600 });
-  window.addEventListener('pointermove', (e) => { rx((e.clientX / window.innerWidth - 0.5) * 8); ry((e.clientY / window.innerHeight - 0.5) * -4); });
+  const bx = gsap.quickTo('#heroBgImg', 'x', { duration: 1.2, ease: 'power3.out' });
+  const by = gsap.quickTo('#heroBgImg', 'y', { duration: 1.2, ease: 'power3.out' });
+  const cx = gsap.quickTo('#heroChips', 'x', { duration: 1.1, ease: 'power3.out' });
+  const cy = gsap.quickTo('#heroChips', 'y', { duration: 1.1, ease: 'power3.out' });
+  const heroEl = $('#hero');
+  window.addEventListener('pointermove', (e) => {
+    const nx = e.clientX / window.innerWidth - 0.5;
+    const ny = e.clientY / window.innerHeight - 0.5;
+    bx(nx * -22); by(ny * -14);
+    cx(nx * 18); cy(ny * 12);
+    heroEl.style.setProperty('--mx', `${(e.clientX / window.innerWidth) * 100}%`);
+    heroEl.style.setProperty('--my', `${(e.clientY / window.innerHeight) * 100}%`);
+  });
 }
 
 function heroIn() {
   const tl = gsap.timeline();
-  tl.from($$('#heroTitle .line > span'), { yPercent: 110, duration: 1.5, stagger: 0.12, ease: 'expo.out' }, 0)
-    .from(['#heroText', '.hero__ctas'], { y: 30, opacity: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out' }, 0.25)
-    .from('#portrait', { y: 80, opacity: 0, duration: 1.8, ease: 'expo.out' }, 0.2)
-    .fromTo(orbit, { spin: 6 }, { spin: 0, duration: 2.6, ease: 'expo.out' }, 0.2)
-    .fromTo(orbit, { rf: 0.45, alpha: 0 }, { rf: 1, alpha: 1, duration: 1.8, ease: 'expo.out' }, 0.3)
-    .from(['#noteL', '#noteR', '#badge'], { y: 40, scale: 0.92, opacity: 0, duration: 1.3, stagger: 0.12, ease: 'expo.out' }, 0.6)
-    .from(['#heroProof', '#heroCorner'], { y: 20, opacity: 0, duration: 1, stagger: 0.1, ease: 'expo.out' }, 0.9)
-    .add(() => { heroLinesShown = true; gsap.to('#heroLines path', { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }); gsap.from('#heroLines ellipse, #heroLines circle', { opacity: 0, duration: 1 }); }, 1.0);
+  tl.from('#heroBgImg', { scale: 1.08, opacity: 0, duration: 1.6, ease: 'expo.out' }, 0)
+    .from('#heroStatus', { y: 18, opacity: 0, duration: 0.9, ease: 'expo.out' }, 0.15)
+    .from($$('#heroTitle .line > span'), { yPercent: 110, duration: 1.4, stagger: 0.12, ease: 'expo.out' }, 0.15)
+    .from(['#heroText', '.hero__ctas'], { y: 26, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out' }, 0.35)
+    .from('.hchip', { y: 24, opacity: 0, scale: 0.94, duration: 1.1, stagger: 0.1, ease: 'expo.out' }, 0.45)
+    .from('#heroFoot', { y: 16, opacity: 0, duration: 0.9, ease: 'expo.out' }, 0.6);
   return tl;
 }
 
@@ -326,13 +272,16 @@ function scrollAnimations() {
     gsap.fromTo(el.parentNode, { xPercent: (i - 1) * 4 }, { xPercent: (i - 1) * -4, ease: 'none', scrollTrigger: { trigger: '#statement', start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  // landing: content drifts up and out, the ring spins with the scroll
-  gsap.to('.hero__head', { yPercent: -35, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom 20%', scrub: true } });
-  gsap.to('#noteL', { y: -160, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('#noteR', { y: -90, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('#heroLines', { opacity: 0, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: '40% top', scrub: true } });
-  gsap.to('#heroStage', { y: -60, scale: 1.06, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
-  if (lenis) lenis.on('scroll', (e) => { orbit.boost = Math.min(2.5, orbit.boost + Math.abs(e.velocity) * 0.004); });
+  // landing: content drifts up gently while nav flips light after hero leaves
+  gsap.to('.hero__head', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom 25%', scrub: true } });
+  gsap.to('#heroBgImg', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  ScrollTrigger.create({
+    trigger: '#hero', start: 'top 70px', end: 'bottom 70px',
+    onEnter: () => $('#nav').classList.add('on-dark'),
+    onEnterBack: () => $('#nav').classList.add('on-dark'),
+    onLeave: () => $('#nav').classList.remove('on-dark'),
+    onLeaveBack: () => $('#nav').classList.remove('on-dark'),
+  });
 
   gsap.from($$('#introTitle .line > span'), { yPercent: 105, duration: 1.5, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '#introTitle', start: 'top 85%' } });
   // world: the tablet tilts up as the section arrives, then (pinned) grows into the
@@ -429,7 +378,6 @@ function intro() {
 if (reduced) {
   $('#loader').style.display = 'none';
   if (scene) scene.state.intro = 1;
-  heroLinesShown = true; drawHeroLines();
   scrollAnimations();
 } else {
   document.body.classList.add('is-loading');
