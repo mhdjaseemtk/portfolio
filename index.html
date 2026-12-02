@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Jaseem T K Portfolio</title>
+    <meta name="description" content="Jaseem T K, full stack developer from Kerala, India." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Oswald:wght@500;700&family=Instrument+Serif:ital@0;1&display=swap" />
+  </head>
+  <body>
+    <!-- Preloader -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__name caps" data-bind="fullName"></div>
+      <div class="loader__count" id="loaderCount">0</div>
+    </div>
+
+    <canvas class="gl" id="gl" aria-hidden="true"></canvas>
+
+    <header class="nav" id="nav">
+      <a href="#top" class="nav__logo" data-link data-bind="fullName"></a>
+      <div class="nav__actions">
+        <button class="nav__round" id="themeDot" type="button" aria-label="Back to top" data-link-top data-magnetic><span></span></button>
+        <a href="#together" class="pill pill--dark" data-link data-magnetic><span data-roll>Let's talk</span><i class="dot"></i></a>
+        <button class="pill pill--light" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" data-magnetic>
+          <span id="menuLabel">Menu</span><i class="dots"><b></b><b></b></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" aria-hidden="true">
+      <div class="menu__panel">
+        <nav class="menu__links" aria-label="Main">
+          <a href="#top" data-link>Home</a>
+          <a href="#work" data-link>Featured work</a>
+          <a href="#together" data-link>Let's talk</a>
+          <a href="#contact" data-link>Contact</a>
+        </nav>
+        <div class="menu__foot">
+          <span class="caps muted">Say hello</span>
+          <span class="menu__email" data-bind="email"></span>
+        </div>
+      </div>
+    </div>
+
+    <main id="top">
+      <!-- LANDING -->
+      <section class="hero" id="hero">
+        <svg class="hero__lines" id="heroLines" aria-hidden="true"></svg>
+        <div class="hero__head wrap">
+          <h1 class="hero__title" id="heroTitle"></h1>
+          <p class="hero__text" id="heroText" data-bind="heroText"></p>
+          <div class="hero__ctas">
+            <a href="#work" class="pill pill--dark pill--lg" data-link data-magnetic><span data-roll>See my work</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="#together" class="pill pill--white pill--lg" data-link data-magnetic><i class="hero__play"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></i><span data-roll>Let's talk</span></a>
+          </div>
+        </div>
+
+        <div class="hero__stage" id="heroStage">
+          <div class="orbit" id="orbit"></div>
+          <div class="portrait" id="portrait"></div>
+        </div>
+
+        <aside class="note note--l" id="noteL"></aside>
+        <aside class="note note--r" id="noteR"></aside>
+        <div class="badge" id="badge" aria-hidden="true"></div>
+        <div class="hero__proof" id="heroProof"></div>
+        <div class="hero__corner" id="heroCorner"></div>
+      </section>
+
+      <!-- INTRO -->
+      <section class="intro wrap">
+        <h1 class="intro__title" id="introTitle"></h1>
+        <div class="intro__row">
+          <div class="intro__media" id="introMedia"></div>
+          <div class="intro__copy">
+            <p class="intro__text" id="introText" data-bind="intro"></p>
+            <a href="#work" class="pill pill--white" data-link data-magnetic><i class="dot dot--dark"></i><span data-roll>My work</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- WIDE PANEL (the small card above grows into this) -->
+      <section class="reel wrap" id="reelSection">
+        <div class="crosses" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <a href="#work" class="reel__frame" id="reelFrame" data-link>
+          <span class="reel__label" id="reelLabel"></span>
+        </a>
+        <div class="crosses" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </section>
+
+      <!-- WORK -->
+      <section class="work wrap" id="work">
+        <div class="head">
+          <h2 class="head__title" data-reveal>Featured work</h2>
+          <p class="head__blurb caps" data-bind="workBlurb"></p>
+        </div>
+        <div class="work__grid" id="projects"></div>
+        <div class="work__more" id="moreWork">
+          <a class="pill pill--white" id="allWork" href="#" target="_blank" rel="noopener" data-magnetic><i class="dot dot--dark"></i><span data-roll>See all projects</span></a>
+        </div>
+      </section>
+
+      <!-- STATEMENT -->
+      <section class="statement wrap" id="statement">
+        <h2 class="statement__title" id="statementTitle"></h2>
+      </section>
+
+      <!-- WORLD: a tablet beside the copy grows to fill the screen and becomes the fly-through -->
+      <section class="world" id="world">
+        <div class="world__sticky" id="worldSticky">
+          <div class="world__slot" id="worldSlot" aria-hidden="true"></div>
+          <div class="device__copy" id="deviceCopy"></div>
+          <div class="world__screen" id="worldScreen">
+            <i class="tablet__btn tablet__btn--a"></i><i class="tablet__btn tablet__btn--b"></i>
+            <div class="world__view" id="worldView">
+              <div class="world__stage" id="worldStage">
+                <canvas class="world__gl" id="worldGl" aria-hidden="true"></canvas>
+                <canvas class="world__gl world__gl--device" id="deviceGl" aria-hidden="true"></canvas>
+                <div class="world__glow" aria-hidden="true"></div>
+                <ol class="world__steps" id="worldSteps"></ol>
+              </div>
+            </div>
+          </div>
+          <div class="world__shade" id="worldShade" aria-hidden="true"></div>
+          <div class="world__hint caps" id="worldHint"><span>↓</span> Continue to scroll <span>↓</span></div>
+        </div>
+      </section>
+
+      <!-- CONTACT: portrait with a cursor-revealed "code" layer -->
+      <section class="cta" id="together">
+        <canvas class="cta__gl" id="ctaGl" aria-hidden="true"></canvas>
+        <div class="cta__ramp" aria-hidden="true"></div>
+        <div class="cta__inner">
+          <div class="cta__mid">
+            <div class="cta__id">
+              <p class="cta__tag" data-cta>dev_001</p>
+              <h2 class="cta__name" id="ctaName"></h2>
+              <ul class="cta__meta" id="ctaMeta"></ul>
+            </div>
+            <div class="cta__panels" data-cta>
+              <div class="bpanel"><i class="bk bk--tl"></i><i class="bk bk--tr"></i><i class="bk bk--bl"></i><i class="bk bk--br"></i>
+                <p class="bpanel__eye">Next opening</p>
+                <div class="bpanel__row">
+                  <dl class="bpanel__list" id="ctaSlot"></dl>
+                  <svg class="bpanel__doodle" viewBox="0 0 64 48" aria-hidden="true"><path d="M20 8 6 24l14 16M44 8l14 16-14 16M37 4 27 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+              <div class="bpanel"><i class="bk bk--tl"></i><i class="bk bk--tr"></i><i class="bk bk--bl"></i><i class="bk bk--br"></i>
+                <p class="bpanel__eye">Career stats</p>
+                <dl class="bstats" id="ctaStats"></dl>
+              </div>
+            </div>
+          </div>
+          <div class="cta__foot" data-cta>
+            <a class="cta__hello" id="ctaHello"><i class="cta__play"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><span><b>Say hello</b><small>Replies within a day</small></span></a>
+            <a class="cta__btn" id="togetherMail">
+              <svg class="cta__frame" viewBox="0 0 220 50" preserveAspectRatio="none" aria-hidden="true">
+                <path class="cta__fill" d="M0 0H206L220 14V50H14L0 36Z"/>
+                <path class="cta__flood" d="M0 0H206L220 14V50H14L0 36Z"/>
+                <path class="cta__edge" d="M0 0H206L220 14V50H14L0 36Z"/>
+              </svg>
+              <span>Start a project</span><svg class="cta__arrow" viewBox="0 0 14 11" aria-hidden="true"><path d="M0 5.4h13M8 10.4l5-5-5-5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </a>
+            <ul class="cta__socials" id="ctaSocials"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="foot wrap" id="contact">
+        <div class="foot__grid">
+          <div class="foot__col" id="footPlace"></div>
+          <ul class="foot__col foot__links" id="footSocials"></ul>
+          <div class="foot__col" id="footReach"></div>
+          <form class="foot__form" id="footForm">
+            <h3 class="foot__title" id="footTitle"></h3>
+            <label class="foot__field">
+              <span class="sr">Your email</span>
+              <input type="email" id="footEmail" placeholder="Your email" required autocomplete="email" />
+              <button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </label>
+            <p class="foot__note" id="footNote">Opens your mail app with a short note to me.</p>
+          </form>
+        </div>
+        <div class="foot__bar">
+          <span id="footCopy"></span>
+          <span id="footMade"></span>
+          <button class="foot__top" id="toTop" type="button" aria-label="Back to top" data-magnetic><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </footer>
+      <a class="next" id="nextStrip" href="#top" data-link>
+        <span class="caps next__kicker">Thanks for scrolling<br>all the way down</span>
+        <span class="next__title">Back to the top</span>
+        <span class="caps next__go">Start again <i></i> ↑</span>
+      </a>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
