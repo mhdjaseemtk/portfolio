@@ -7,7 +7,7 @@ import portraitPhoto from './me.webp';
 export const content = {
   name: 'Jaseem',
   fullName: 'Jaseem T K',
-  role: 'Full Stack Developer',
+  role: 'Software Engineer',
   location: 'Kerala, India',
   timezone: 'Asia/Kolkata', // for the clock in the footer
   email: 'mhdjaseemtk@gmail.com',
@@ -17,7 +17,7 @@ export const content = {
   // Serif headline: the second line is set in italics
   heroTitle: ['Clean code,', 'for products people love.'],
   heroText:
-    "I'm Jaseem, a full stack developer in Kerala, India. I design, build and ship fast, reliable web apps with React, Next.js, Node and MongoDB.",
+    "I'm Jaseem, a software engineer in Kerala, India. I design, build and ship fast, reliable web apps with React, Next.js, Node and MongoDB.",
   // Your photo for the centre of the landing: src/me.webp (a black-and-white cut-out with a
   // transparent background). Swap the file, or set a URL, or '' for the grey placeholder.
   portrait: portraitPhoto,
@@ -36,7 +36,7 @@ export const content = {
     { title: 'From idea to launch.', text: 'Design, build and deploy, end to end.' },
     { title: 'Open for new projects.', text: 'Remote, working with teams worldwide.' },
   ],
-  heroBadge: 'Full stack developer • Kerala, India • ',
+  heroBadge: 'Software engineer • Kerala, India • ',
   heroCorner: ['Less noise.', 'More shipping.'],
 
   // ── The dark section near the end ──
